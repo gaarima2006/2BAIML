@@ -32,3 +32,39 @@ app.post('/students', (req, res) => {
     });
 });
 
+app.put('/students/:id', (req, res) => {
+    const id = parseInt(req.params.id);
+
+    const student = students.find(s => s.id === id);
+
+    if (!student) {
+        return res.status(404).json({
+            message: "Student not found"
+        });
+    }
+
+    student.name = req.body.name;
+    student.course = req.body.course;
+
+    res.json({
+        message: "Student updated successfully",
+        student: student
+    });
+});
+
+app.delete('/students/:id', (req, res) => {
+    const id = parseInt(req.params.id);
+
+    students = students.filter(s => s.id !== id);
+
+    res.json({
+        message: "Student deleted successfully",
+        students: students
+    });
+});
+
+    
+// Server
+app.listen(3000, () => {
+    console.log("Server is running on port 3000");
+});
