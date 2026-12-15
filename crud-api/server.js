@@ -62,7 +62,9 @@ app.delete('/students/:id', (req, res) => {
         students: students
     });
 });
-
+app.listen(3000, () => {
+    console.log("Server is running on port 3000");
+});
     
 
 
